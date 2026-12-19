@@ -1,7 +1,10 @@
 {
-  "version": "2026-11-01-body-neck-only-v004",
+  "version": "2026-12-19-body-full-v005",
+  "layout": "3 columns x 2 rows; upper square head close-ups; lower full-body views (whole head to complete soles)",
   "head_height_target": "approximately 80%; natural complete neck and entire head take priority; visually verify actual output",
-  "layout": "3 columns x 2 rows; upper square head close-ups; lower neck-to-shoes",
+  "head_framing": "1:1 compact head close-up: complete top of head, chin and natural neck in frame, head about 80% of frame height, only a small shoulder root and collar at the bottom.",
+  "body_default": "full",
+  "body_framing": "2:3 vertical full-body reference: entire head (top gap about 1%-3%), natural neck, both shoulders, arms, hands, both legs and complete soles; small floor margin under the soles. In this default layout no bundled body mannequin is passed: framing comes from the positive framing sentence and the 2:3 frame.",
   "references": [
     {
       "view": "head-front",
@@ -29,43 +32,50 @@
       "height": 1254,
       "sha256": "9a093196220b6b5f52b00472e181be22242a3abe7bda72e7feac7d6e2d2480c0",
       "role": "camera direction and framing only; not identity, anatomy, hairstyle, skin, clothes or render style"
-    },
-    {
-      "view": "body-front",
-      "module_index": 4,
-      "file": "body-front.png",
-      "width": 1024,
-      "height": 1536,
-      "sha256": "c963174804bb5ff46a9227df76c9461d67e4645ee6936abb945aede23038c12f",
-      "role": "camera direction and framing only; not identity, anatomy, hairstyle, skin, clothes or render style",
-      "top_frame": "upper-neck skin strictly below entire jaw/occiput; no head part in picture; natural neck retained"
-    },
-    {
-      "view": "body-left",
-      "module_index": 5,
-      "file": "body-left.png",
-      "width": 1024,
-      "height": 1536,
-      "sha256": "7a8b3c58dcd0336d5e88eaeef33a5ac4701ce51dabf4524bf60765795ef0ea71",
-      "role": "camera direction and framing only; not identity, anatomy, hairstyle, skin, clothes or render style",
-      "top_frame": "upper-neck skin strictly below entire jaw/occiput; no head part in picture; natural neck retained"
-    },
-    {
-      "view": "body-back",
-      "module_index": 6,
-      "file": "body-back.png",
-      "width": 1024,
-      "height": 1536,
-      "sha256": "76fa549a9452f7cc9cb0044a9d4bb7552b3d63bcb3a146f37a4a2dd65d4a7606",
-      "role": "camera direction and framing only; not identity, anatomy, hairstyle, skin, clothes or render style",
-      "top_frame": "upper-neck skin strictly below entire jaw/occiput; no head part in picture; natural neck retained"
     }
   ],
-  "use": "Pass exactly the matching single-view PNG as an actual image reference for each six-grid generation, alongside the separate identity and outfit references. User-specific framing references take priority.",
+  "legacy_neck_crop": {
+    "status": "legacy-optional-high-risk",
+    "when": "Only when the user explicitly requests a lower row whose top edge cuts through the neck with the whole head outside the frame. Default remains full-body. Requires --body-layout neck-crop on both prepare and check.",
+    "evidence": "Repeatedly observed leaking 1%-3% of frame height of chin, lip, jawline or occiput/hair into the top edge across multiple image models and prompt variants, including positive and negative phrasings; the same failure existed with the earlier neck-fragment mannequins replaced by these files. Treat as high risk and follow the fallback ladder.",
+    "layout": "2:3 vertical neck-crop body reference: top edge cuts only bare upper-neck skin and background; every head part stays above the frame; neck continues naturally into collar, shoulders and body down to complete soles.",
+    "references": [
+      {
+        "view": "body-front",
+        "module_index": 4,
+        "file": "body-front.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "c963174804bb5ff46a9227df76c9461d67e4645ee6936abb945aede23038c12f",
+        "role": "legacy neck-crop camera direction and framing only; not identity, anatomy, hairstyle, skin, clothes or render style",
+        "top_frame": "upper-neck skin strictly below entire jaw/occiput; no head part in picture; natural neck retained"
+      },
+      {
+        "view": "body-left",
+        "module_index": 5,
+        "file": "body-left.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "7a8b3c58dcd0336d5e88eaeef33a5ac4701ce51dabf4524bf60765795ef0ea71",
+        "role": "legacy neck-crop camera direction and framing only; not identity, anatomy, hairstyle, skin, clothes or render style",
+        "top_frame": "upper-neck skin strictly below entire jaw/occiput; no head part in picture; natural neck retained"
+      },
+      {
+        "view": "body-back",
+        "module_index": 6,
+        "file": "body-back.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "76fa549a9452f7cc9cb0044a9d4bb7552b3d63bcb3a146f37a4a2dd65d4a7606",
+        "role": "legacy neck-crop camera direction and framing only; not identity, anatomy, hairstyle, skin, clothes or render style",
+        "top_frame": "upper-neck skin strictly below entire jaw/occiput; no head part in picture; natural neck retained"
+      }
+    ]
+  },
+  "use": "Pass exactly the matching single-view PNG as an actual image reference for each six-grid generation, alongside the separate identity and outfit references. Head views use the bundled head mannequins. Body views in the default full layout take no bundled mannequin; neck-crop body views take the matching legacy mannequin only with --body-layout neck-crop. User-specific framing references take priority.",
   "scope": "This neutral mannequin only supplies camera view and framing. It is not a target character or an edit canvas.",
   "license": "Neutral AI-generated framing references distributed with this skill under the repository license.",
   "side_orientation": "Entire person faces image left at 90 degrees: head, neck, ribcage, shoulders, pelvis and feet share one direction; near shoulder occludes far shoulder even in a tight head crop.",
-  "body_framing": "Frame upper-neck skin below the entire jaw; all chin/jaw contours, mouth, ears and skull outside the picture. Retain natural visible neck continuously to collar, shoulders and soles.",
   "retired_references": [
     {
       "view": "body-front",
