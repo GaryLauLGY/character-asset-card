@@ -15,3 +15,5 @@
 [全部原图下载](https://github.com/GaryLauLGY/character-asset-card/releases/tag/examples-2026-11-06-six-grid) · [机器目录](catalog.json) · [SHA256SUMS.txt](SHA256SUMS.txt) · [素材使用说明](USAGE.md)
 
 所有PNG均与当前采用来源SHA一致，发布过程没有缩放、裁切或重编码。预览显示宽度不影响下载文件的原像素。原始身份照片与私人制作记录不在发布范围。
+
+> 布局说明：这四套案例按 2026-11 的旧默认制作（下排为“颈部截断、头部在画外”），作为历史样例原样保留；2026-12 起新默认下排改为完整头顶至鞋底的全身参考，旧构图改为显式可选的 `--body-layout neck-crop`，说明见 [六宫格模板](../skills/character-asset-card/references/six-grid-template.md)。
